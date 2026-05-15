@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://booi4oafm1cgs"]
+
+[ext_resource type="Texture2D" uid="uid://c2h7ct0v4ls03" path="res://assets/ball.png" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dwlvxy6ce7gv7" path="res://scripts/basket_controller.gd" id="1_e2o6t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwb40"]
+size = Vector2(254, 137)
+
+[node name="Game" type="Node2D" unique_id=680225810]
+
+[node name="Basket" type="CharacterBody2D" parent="." unique_id=364335807]
+position = Vector2(322, 1032)
+script = ExtResource("1_e2o6t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Basket" unique_id=1301443177]
+position = Vector2(-2, 1)
+shape = SubResource("RectangleShape2D_mwb40")
+
+[node name="Sprite2D" type="Sprite2D" parent="Basket" unique_id=274824170]
+position = Vector2(1, 3)
+texture = ExtResource("1_80nbo")

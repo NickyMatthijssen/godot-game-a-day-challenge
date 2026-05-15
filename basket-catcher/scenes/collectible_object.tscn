@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cjufn88tl251l"]
+
+[ext_resource type="Script" uid="uid://cn805m5untqdj" path="res://scripts/collectible_object.gd" id="1_3xuqs"]
+[ext_resource type="Texture2D" uid="uid://o7bqpoiwe84c" path="res://assets/coin.png" id="2_cbfvs"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a0y2b"]
+radius = 8.5
+height = 27.0
+
+[node name="CollectibleObject" type="Area2D" unique_id=1329650045]
+script = ExtResource("1_3xuqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2015887407]
+texture = ExtResource("2_cbfvs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=636349973]
+position = Vector2(-0.5, 0)
+shape = SubResource("CapsuleShape2D_a0y2b")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

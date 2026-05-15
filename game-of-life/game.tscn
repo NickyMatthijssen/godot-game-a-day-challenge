@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://8k3l4jkaic4f"]
+
+[ext_resource type="Script" uid="uid://bee1ka4xfenp3" path="res://scripts/board.gd" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://db3kane7y6qj6" path="res://scripts/camera_controller.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://5msjbttr2pb3" path="res://cell.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://d1b5m3buhxnu2" path="res://scripts/game_status_label.gd" id="4_fc0e3"]
+[ext_resource type="Script" uid="uid://b36f8sprnovcm" path="res://scripts/fps_label.gd" id="5_7jktm"]
+
+[node name="Game" type="Node2D" unique_id=72467323]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=961529471 node_paths=PackedStringArray("board")]
+position = Vector2(259, 239)
+script = ExtResource("1_feb5d")
+board = NodePath("../Board")
+min_zoom = 0.18
+
+[node name="Board" type="Node2D" parent="." unique_id=366206775 node_paths=PackedStringArray("timer", "cell_container")]
+script = ExtResource("1_80nbo")
+cell_template = ExtResource("2_e2o6t")
+timer = NodePath("Timer")
+cell_container = NodePath("CellContainer")
+size = 64
+gap = 1.6
+
+[node name="Timer" type="Timer" parent="Board" unique_id=346078144]
+
+[node name="CellContainer" type="Node2D" parent="Board" unique_id=677603118]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=534628228]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1601431665]
+offset_left = -2.0
+offset_top = -3.0
+offset_right = 1158.0
+offset_bottom = 37.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel" unique_id=234442024]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer" unique_id=307196969]
+layout_mode = 2
+
+[node name="ControlsLabel" type="Label" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer" unique_id=1605576809]
+layout_mode = 2
+text = "Space - start game | G - Randomize board | R - Restart | "
+
+[node name="GameStatusLabel" type="Label" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer" unique_id=1833654830 node_paths=PackedStringArray("board")]
+layout_mode = 2
+script = ExtResource("4_fc0e3")
+board = NodePath("../../../../../Board")
+running_text = "Game running"
+stopped_text = "Game stopped"
+running_color = Color(0, 1, 0, 1)
+stopped_color = Color(1, 0, 0, 1)
+
+[node name="Pipe" type="Label" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer" unique_id=86468609]
+layout_mode = 2
+text = " | "
+
+[node name="FpsLabel" type="Label" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer" unique_id=1090610159 node_paths=PackedStringArray("timer")]
+layout_mode = 2
+script = ExtResource("5_7jktm")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer/FpsLabel" unique_id=93841416]
+autostart = true

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://brhoejswsfdgh"]
+
+[ext_resource type="Script" uid="uid://dwlvxy6ce7gv7" path="res://scripts/basket_controller.gd" id="1_idgsc"]
+[ext_resource type="Texture2D" uid="uid://ca7n0o44chv7h" path="res://assets/basket.png" id="2_o74ig"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwb40"]
+size = Vector2(64, 39.176422)
+
+[node name="Basket" type="CharacterBody2D" unique_id=384690406]
+script = ExtResource("1_idgsc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1026407294]
+position = Vector2(1, 3)
+texture = ExtResource("2_o74ig")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1556387805]
+position = Vector2(1, 15)
+scale = Vector2(1, 1.0210209)
+shape = SubResource("RectangleShape2D_mwb40")

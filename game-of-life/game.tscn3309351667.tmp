@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://8k3l4jkaic4f"]
+
+[ext_resource type="Script" uid="uid://bee1ka4xfenp3" path="res://scripts/board.gd" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://db3kane7y6qj6" path="res://scripts/camera_controller.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://5msjbttr2pb3" path="res://cell.tscn" id="2_e2o6t"]
+
+[node name="Game" type="Node2D" unique_id=72467323]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=961529471 node_paths=PackedStringArray("board")]
+position = Vector2(259, 239)
+script = ExtResource("1_feb5d")
+board = NodePath("../Board")
+
+[node name="Board" type="Node2D" parent="." unique_id=366206775]
+script = ExtResource("1_80nbo")
+cell_template = ExtResource("2_e2o6t")
+timer = 1.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=534628228]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1601431665]
+offset_left = 1.0
+offset_right = 1152.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel" unique_id=234442024]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer" unique_id=1605576809]
+layout_mode = 2
+text = "Space - start game | G - Randomize board | R - Restart"

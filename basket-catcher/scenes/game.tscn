@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://booi4oafm1cgs"]
+
+[ext_resource type="Script" uid="uid://d33fnsfpebnmo" path="res://scripts/game_manager.gd" id="1_p57ef"]
+[ext_resource type="PackedScene" uid="uid://brhoejswsfdgh" path="res://scenes/basket.tscn" id="2_u5sy4"]
+[ext_resource type="Script" uid="uid://dm3g372q2owft" path="res://scripts/spawner.gd" id="3_gee14"]
+[ext_resource type="Script" uid="uid://dxup5v34o17vg" path="res://scripts/bounds.gd" id="4_0tnpc"]
+[ext_resource type="Script" uid="uid://bswwq5vuew3sd" path="res://scripts/object_pool.gd" id="5_vtaks"]
+[ext_resource type="PackedScene" uid="uid://cjufn88tl251l" path="res://scenes/collectible_object.tscn" id="6_kvpfn"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_eow3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(20, 1178)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eow3j"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Game" type="Node2D" unique_id=680225810]
+
+[node name="GameManager" type="Node" parent="." unique_id=324242722 node_paths=PackedStringArray("score_label", "lives_label")]
+unique_name_in_owner = true
+script = ExtResource("1_p57ef")
+score_label = NodePath("../UI/Panel/MarginContainer/HBoxContainer/Score")
+lives_label = NodePath("../UI/Panel/MarginContainer/HBoxContainer/Lives")
+
+[node name="Basket" parent="." unique_id=384690406 instance=ExtResource("2_u5sy4")]
+position = Vector2(322, 1032)
+
+[node name="Spawner" type="Node2D" parent="." unique_id=830821884 node_paths=PackedStringArray("points", "object_pool")]
+script = ExtResource("3_gee14")
+points = [NodePath("Points/Point1"), NodePath("Points/Point2"), NodePath("Points/Point3"), NodePath("Points/Point4"), NodePath("Points/Point5"), NodePath("Points/Point6"), NodePath("Points/Point7"), NodePath("Points/Point8"), NodePath("Points/Point9"), NodePath("Points/Point10")]
+object_pool = NodePath("../ObjectPool")
+
+[node name="Timer" type="Timer" parent="Spawner" unique_id=243187432]
+autostart = true
+
+[node name="Points" type="Node2D" parent="Spawner" unique_id=2041765526]
+
+[node name="Point1" type="Node2D" parent="Spawner/Points" unique_id=2092871177]
+position = Vector2(33, 0)
+
+[node name="Point2" type="Node2D" parent="Spawner/Points" unique_id=1391644322]
+position = Vector2(86, 0)
+
+[node name="Point3" type="Node2D" parent="Spawner/Points" unique_id=857509763]
+position = Vector2(147, 0)
+
+[node name="Point4" type="Node2D" parent="Spawner/Points" unique_id=1051883536]
+position = Vector2(223, 0)
+
+[node name="Point5" type="Node2D" parent="Spawner/Points" unique_id=1804638296]
+position = Vector2(292, 0)
+
+[node name="Point6" type="Node2D" parent="Spawner/Points" unique_id=1279914308]
+position = Vector2(368, 0)
+
+[node name="Point7" type="Node2D" parent="Spawner/Points" unique_id=1055101446]
+position = Vector2(441, 0)
+
+[node name="Point8" type="Node2D" parent="Spawner/Points" unique_id=1806636323]
+position = Vector2(505, 0)
+
+[node name="Point9" type="Node2D" parent="Spawner/Points" unique_id=106557540]
+position = Vector2(557, 0)
+
+[node name="Point10" type="Node2D" parent="Spawner/Points" unique_id=193800387]
+position = Vector2(611, 0)
+
+[node name="Bounds" type="Area2D" parent="." unique_id=498254324 node_paths=PackedStringArray("game_manager", "object_pool")]
+position = Vector2(319, 1170)
+script = ExtResource("4_0tnpc")
+game_manager = NodePath("../GameManager")
+object_pool = NodePath("../ObjectPool")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds" unique_id=1582458397]
+shape = SubResource("WorldBoundaryShape2D_eow3j")
+
+[node name="ObjectPool" type="Node" parent="." unique_id=853143830 node_paths=PackedStringArray("objects")]
+unique_name_in_owner = true
+script = ExtResource("5_vtaks")
+objects = [NodePath("Object"), NodePath("Object2"), NodePath("Object3"), NodePath("Object4"), NodePath("Object5"), NodePath("Object6"), NodePath("Object7"), NodePath("Object8"), NodePath("Object9"), NodePath("Object10"), NodePath("Object11"), NodePath("Object12"), NodePath("Object13"), NodePath("Object14"), NodePath("Object15"), NodePath("Object16"), NodePath("Object17"), NodePath("Object18"), NodePath("Object19"), NodePath("Object20")]
+
+[node name="Object" parent="ObjectPool" unique_id=566893639 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object2" parent="ObjectPool" unique_id=588405244 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object3" parent="ObjectPool" unique_id=1942437698 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object4" parent="ObjectPool" unique_id=1024018311 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object5" parent="ObjectPool" unique_id=1850467348 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object6" parent="ObjectPool" unique_id=1286329974 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object7" parent="ObjectPool" unique_id=2144224923 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object8" parent="ObjectPool" unique_id=842607960 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object9" parent="ObjectPool" unique_id=684543533 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object10" parent="ObjectPool" unique_id=832137225 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object11" parent="ObjectPool" unique_id=943630330 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object12" parent="ObjectPool" unique_id=1198664822 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object13" parent="ObjectPool" unique_id=2038273346 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object14" parent="ObjectPool" unique_id=657403044 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object15" parent="ObjectPool" unique_id=1223915218 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object16" parent="ObjectPool" unique_id=1947879845 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object17" parent="ObjectPool" unique_id=1316349777 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object18" parent="ObjectPool" unique_id=75088649 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object19" parent="ObjectPool" unique_id=1619862309 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Object20" parent="ObjectPool" unique_id=2121218153 instance=ExtResource("6_kvpfn")]
+visible = false
+
+[node name="Left" type="RigidBody2D" parent="." unique_id=101410951]
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left" unique_id=1147089746]
+position = Vector2(0, 579)
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="Right" type="RigidBody2D" parent="." unique_id=2103482679]
+position = Vector2(648, 0)
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right" unique_id=1076576595]
+position = Vector2(0, 579)
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1677935882]
+
+[node name="Panel" type="Panel" parent="UI" unique_id=1416932288]
+offset_left = -5.0
+offset_top = -2.0
+offset_right = 652.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_eow3j")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel" unique_id=545699977]
+layout_mode = 0
+offset_right = 657.0
+offset_bottom = 61.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/MarginContainer" unique_id=426126664]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="UI/Panel/MarginContainer/HBoxContainer" unique_id=1520482043]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Score: "
+
+[node name="Score" type="Label" parent="UI/Panel/MarginContainer/HBoxContainer" unique_id=2016145380]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Divider" type="Label" parent="UI/Panel/MarginContainer/HBoxContainer" unique_id=1419820234]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = " | "
+
+[node name="LivesLabel" type="Label" parent="UI/Panel/MarginContainer/HBoxContainer" unique_id=1326878703]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Lives: "
+
+[node name="Lives" type="Label" parent="UI/Panel/MarginContainer/HBoxContainer" unique_id=800044147]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Divider2" type="Label" parent="UI/Panel/MarginContainer/HBoxContainer" unique_id=408985327]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = " | "
+
+[node name="Controls" type="Label" parent="UI/Panel/MarginContainer/HBoxContainer" unique_id=418389222]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Left: A / right: D"
+
+[connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]
+[connection signal="area_entered" from="Bounds" to="Bounds" method="_on_area_entered"]
+[connection signal="body_entered" from="Bounds" to="Bounds" method="_on_body_entered"]

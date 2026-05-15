@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://da8nnse7hu2wu"]
+
+[ext_resource type="Texture2D" uid="uid://b3v800xqcsjy2" path="res://assets/ball.png" id="1_fc0e3"]
+[ext_resource type="Script" uid="uid://mpj0h0j4jbi" path="res://scripts/game_manager.gd" id="1_ryrav"]
+[ext_resource type="Script" uid="uid://cb23m60lumptr" path="res://scripts/paddle.gd" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://ce1gydab7pjwx" path="res://scripts/ball.gd" id="2_feb5d"]
+[ext_resource type="Texture2D" uid="uid://bovgmg85qdkgo" path="res://assets/paddle.png" id="3_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://jew1nn7akg22" path="res://assets/middle_line.png" id="5_7jktm"]
+
+[node name="Game" type="Node2D" unique_id=109368638 node_paths=PackedStringArray("ball", "left_paddle", "right_paddle", "left_score_label", "right_score_label")]
+process_mode = 3
+script = ExtResource("1_ryrav")
+ball = NodePath("Ball")
+left_paddle = NodePath("PaddleLeft")
+right_paddle = NodePath("PaddleRight")
+left_score_label = NodePath("UI/LeftScore")
+right_score_label = NodePath("UI/RightScore")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2122485466]
+
+[node name="Ball" type="Sprite2D" parent="." unique_id=107138267 node_paths=PackedStringArray("left_paddle", "right_paddle")]
+texture = ExtResource("1_fc0e3")
+script = ExtResource("2_feb5d")
+left_paddle = NodePath("../PaddleLeft")
+right_paddle = NodePath("../PaddleRight")
+
+[node name="PaddleLeft" type="Sprite2D" parent="." unique_id=999998981 node_paths=PackedStringArray("ball")]
+position = Vector2(-540, 0)
+texture = ExtResource("3_fc0e3")
+script = ExtResource("2_e2o6t")
+move_up_action = "left_up"
+move_down_action = "left_down"
+set_player_action = "left_player_toggle"
+ball = NodePath("../Ball")
+
+[node name="PaddleRight" type="Sprite2D" parent="." unique_id=1415402334 node_paths=PackedStringArray("ball")]
+position = Vector2(540, 0)
+texture = ExtResource("3_fc0e3")
+script = ExtResource("2_e2o6t")
+move_up_action = "right_up"
+move_down_action = "right_down"
+set_player_action = "right_player_toggle"
+is_player = false
+ball = NodePath("../Ball")
+is_right_paddle = true
+
+[node name="MiddleLine" type="Sprite2D" parent="." unique_id=932275600]
+texture = ExtResource("5_7jktm")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=27193129]
+follow_viewport_enabled = true
+
+[node name="LeftScore" type="Label" parent="UI" unique_id=384343300]
+offset_left = -50.0
+offset_top = -300.0
+offset_right = -10.0
+offset_bottom = -277.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 2
+
+[node name="RightScore" type="Label" parent="UI" unique_id=892352707]
+offset_left = 8.0
+offset_top = -300.0
+offset_right = 48.0
+offset_bottom = -255.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Restart" type="Label" parent="UI" unique_id=759272001]
+offset_left = -540.0
+offset_top = -290.0
+offset_right = -399.0
+offset_bottom = -267.0
+text = "Press 'R' to restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftControls" type="Label" parent="UI" unique_id=669839537]
+offset_left = -540.0
+offset_top = 210.0
+offset_right = -440.0
+offset_bottom = 285.0
+text = "Up: W
+Down: S
+Toggle AI: A"
+
+[node name="RightControls" type="Label" parent="UI" unique_id=661507045]
+offset_left = 370.0
+offset_top = 210.0
+offset_right = 537.0
+offset_bottom = 285.0
+text = "Up: Arrow up 
+Down: Arrow down
+toggle AI: Arrow left"
+horizontal_alignment = 2

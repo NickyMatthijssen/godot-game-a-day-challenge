@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://drm2ralb8n1jg"]
+
+[ext_resource type="Script" uid="uid://nold052hwmtd" path="res://game_manager.gd" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://ghhyhja0tu4p" path="res://ai.gd" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://dklxl27stduea" path="res://cell.tscn" id="2_feb5d"]
+
+[node name="Game" type="Node2D" unique_id=2052847955]
+
+[node name="GameManager" type="Node" parent="." unique_id=427309590 node_paths=PackedStringArray("reset_timer", "cross_score_label", "naught_score_label")]
+script = ExtResource("1_80nbo")
+reset_timer = NodePath("ResetTimer")
+cross_score_label = NodePath("../CanvasLayer/MarginContainer/HBoxContainer/CrossScore")
+naught_score_label = NodePath("../CanvasLayer/MarginContainer/HBoxContainer/NaughtScore")
+
+[node name="ResetTimer" type="Timer" parent="GameManager" unique_id=1235025716]
+one_shot = true
+
+[node name="AI" type="Node" parent="." unique_id=1484683891 node_paths=PackedStringArray("game_manager", "timer")]
+script = ExtResource("2_fc0e3")
+game_manager = NodePath("../GameManager")
+timer = NodePath("DecisionTimer")
+
+[node name="DecisionTimer" type="Timer" parent="AI" unique_id=1371839869]
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1820254069]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=762248680]
+offset_left = 555.0
+offset_top = 12.0
+offset_right = 628.0
+offset_bottom = 52.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1528184664]
+layout_mode = 2
+
+[node name="CrossScore" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=1487832336]
+layout_mode = 2
+text = "0"
+
+[node name="Divider" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=1302685817]
+layout_mode = 2
+text = " X - O "
+
+[node name="NaughtScore" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=241463525]
+layout_mode = 2
+text = "0"
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer" unique_id=495942181]
+offset_left = 324.0
+offset_top = 74.0
+offset_right = 932.0
+offset_bottom = 615.0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="Cell1" parent="CanvasLayer/GridContainer" unique_id=821363804 node_paths=PackedStringArray("game_manager") instance=ExtResource("2_feb5d")]
+layout_mode = 2
+game_manager = NodePath("../../../GameManager")
+
+[node name="Cell2" parent="CanvasLayer/GridContainer" unique_id=133421526 node_paths=PackedStringArray("game_manager") instance=ExtResource("2_feb5d")]
+layout_mode = 2
+game_manager = NodePath("../../../GameManager")
+column = 1
+
+[node name="Cell3" parent="CanvasLayer/GridContainer" unique_id=609816871 node_paths=PackedStringArray("game_manager") instance=ExtResource("2_feb5d")]
+layout_mode = 2
+game_manager = NodePath("../../../GameManager")
+column = 2
+
+[node name="Cell4" parent="CanvasLayer/GridContainer" unique_id=982632024 node_paths=PackedStringArray("game_manager") instance=ExtResource("2_feb5d")]
+layout_mode = 2
+game_manager = NodePath("../../../GameManager")
+row = 1
+
+[node name="Cell5" parent="CanvasLayer/GridContainer" unique_id=338140581 node_paths=PackedStringArray("game_manager") instance=ExtResource("2_feb5d")]
+layout_mode = 2
+game_manager = NodePath("../../../GameManager")
+row = 1
+column = 1
+
+[node name="Cell6" parent="CanvasLayer/GridContainer" unique_id=1105004465 node_paths=PackedStringArray("game_manager") instance=ExtResource("2_feb5d")]
+layout_mode = 2
+game_manager = NodePath("../../../GameManager")
+row = 1
+column = 2
+
+[node name="Cell7" parent="CanvasLayer/GridContainer" unique_id=2093438343 node_paths=PackedStringArray("game_manager") instance=ExtResource("2_feb5d")]
+layout_mode = 2
+game_manager = NodePath("../../../GameManager")
+row = 2
+
+[node name="Cell8" parent="CanvasLayer/GridContainer" unique_id=1069198036 node_paths=PackedStringArray("game_manager") instance=ExtResource("2_feb5d")]
+layout_mode = 2
+game_manager = NodePath("../../../GameManager")
+row = 2
+column = 1
+
+[node name="Cell9" parent="CanvasLayer/GridContainer" unique_id=116999929 node_paths=PackedStringArray("game_manager") instance=ExtResource("2_feb5d")]
+layout_mode = 2
+game_manager = NodePath("../../../GameManager")
+row = 2
+column = 2
+
+[connection signal="board_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell1" method="_on_game_manager_board_updated"]
+[connection signal="board_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell2" method="_on_game_manager_board_updated"]
+[connection signal="board_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell3" method="_on_game_manager_board_updated"]
+[connection signal="board_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell4" method="_on_game_manager_board_updated"]
+[connection signal="board_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell5" method="_on_game_manager_board_updated"]
+[connection signal="board_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell6" method="_on_game_manager_board_updated"]
+[connection signal="board_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell7" method="_on_game_manager_board_updated"]
+[connection signal="board_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell8" method="_on_game_manager_board_updated"]
+[connection signal="board_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell9" method="_on_game_manager_board_updated"]
+[connection signal="game_ended" from="GameManager" to="CanvasLayer/GridContainer/Cell1" method="_on_game_manager_game_ended"]
+[connection signal="game_ended" from="GameManager" to="CanvasLayer/GridContainer/Cell2" method="_on_game_manager_game_ended"]
+[connection signal="game_ended" from="GameManager" to="CanvasLayer/GridContainer/Cell3" method="_on_game_manager_game_ended"]
+[connection signal="game_ended" from="GameManager" to="CanvasLayer/GridContainer/Cell4" method="_on_game_manager_game_ended"]
+[connection signal="game_ended" from="GameManager" to="CanvasLayer/GridContainer/Cell5" method="_on_game_manager_game_ended"]
+[connection signal="game_ended" from="GameManager" to="CanvasLayer/GridContainer/Cell6" method="_on_game_manager_game_ended"]
+[connection signal="game_ended" from="GameManager" to="CanvasLayer/GridContainer/Cell7" method="_on_game_manager_game_ended"]
+[connection signal="game_ended" from="GameManager" to="CanvasLayer/GridContainer/Cell8" method="_on_game_manager_game_ended"]
+[connection signal="game_ended" from="GameManager" to="CanvasLayer/GridContainer/Cell9" method="_on_game_manager_game_ended"]
+[connection signal="game_started" from="GameManager" to="CanvasLayer/GridContainer/Cell1" method="_on_game_manager_game_started"]
+[connection signal="game_started" from="GameManager" to="CanvasLayer/GridContainer/Cell2" method="_on_game_manager_game_started"]
+[connection signal="game_started" from="GameManager" to="CanvasLayer/GridContainer/Cell3" method="_on_game_manager_game_started"]
+[connection signal="game_started" from="GameManager" to="CanvasLayer/GridContainer/Cell4" method="_on_game_manager_game_started"]
+[connection signal="game_started" from="GameManager" to="CanvasLayer/GridContainer/Cell5" method="_on_game_manager_game_started"]
+[connection signal="game_started" from="GameManager" to="CanvasLayer/GridContainer/Cell6" method="_on_game_manager_game_started"]
+[connection signal="game_started" from="GameManager" to="CanvasLayer/GridContainer/Cell7" method="_on_game_manager_game_started"]
+[connection signal="game_started" from="GameManager" to="CanvasLayer/GridContainer/Cell8" method="_on_game_manager_game_started"]
+[connection signal="game_started" from="GameManager" to="CanvasLayer/GridContainer/Cell9" method="_on_game_manager_game_started"]
+[connection signal="turn_updated" from="GameManager" to="AI" method="_on_game_manager_turn_updated"]
+[connection signal="turn_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell1" method="_on_game_manager_turn_updated"]
+[connection signal="turn_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell2" method="_on_game_manager_turn_updated"]
+[connection signal="turn_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell3" method="_on_game_manager_turn_updated"]
+[connection signal="turn_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell4" method="_on_game_manager_turn_updated"]
+[connection signal="turn_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell5" method="_on_game_manager_turn_updated"]
+[connection signal="turn_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell6" method="_on_game_manager_turn_updated"]
+[connection signal="turn_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell7" method="_on_game_manager_turn_updated"]
+[connection signal="turn_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell8" method="_on_game_manager_turn_updated"]
+[connection signal="turn_updated" from="GameManager" to="CanvasLayer/GridContainer/Cell9" method="_on_game_manager_turn_updated"]
+[connection signal="timeout" from="GameManager/ResetTimer" to="GameManager" method="_on_reset_timer_timeout"]
+[connection signal="timeout" from="AI/DecisionTimer" to="AI" method="_on_decision_timer_timeout"]
